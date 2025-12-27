@@ -1,0 +1,505 @@
+﻿{
+  "metadata": {
+    "title": "Twelve Steps and Twelve Traditions",
+    "author": "Alcoholics Anonymous World Services, Inc.",
+    "creationDate": "April 1953",
+    "keywords": [
+      "Alcoholics Anonymous",
+      "AA",
+      "12 Steps",
+      "12 Traditions",
+      "Recovery"
+    ],
+    "pageCount": 194,
+    "subject": "A detailed overview of the principles of Alcoholics Anonymous."
+  },
+  "sections": [
+    {
+      "type": "heading",
+      "text": "TWELVE STEPS and TWELVE TRADITIONS",
+      "pageNumber": 1,
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "TWELVE STEPS and TWELVE TRADITIONS",
+      "pageNumber": 3,
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "ALCOHOLICS ANONYMOUS® WORLD SERVICES, INC. BOX 459, GRAND CENTRAL STATION NEW YORK, NY 10163",
+      "pageNumber": 3
+    },
+    {
+      "type": "paragraph",
+      "text": "Copyright © 1952, 1953, 1981 by The A.A. Grapevine, Inc. and Alcoholics Anonymous Publishing (now known as Alcoholics Anonymous World Services, Inc.) All rights reserved First Printing, April 1953 Sixty-fourth Printing, January 2003 Windows Help version, July 1994* Electronic .PDF version, September 2005+ This edition is NOT A.A. General Service Conference approved literature ALCOHOLICS ANONYMOUS and A.A. are registered trademarks® of A.A. World Services, Inc. ISBN 0-916856-01-1 Library of Congress Catalog Card No. 53-5454 Printed in the United States of America * Transcribed by “Mr. D.”. Software development by cyb. + .PDF version based upon the text of the Windows Help version and published by ARID Media. A.A. World Services and its subsidiaries were not involved within the production of this specific work.",
+      "pageNumber": 4
+    },
+    {
+      "type": "heading",
+      "text": "Contents",
+      "pageNumber": 5,
+      "level": 1
+    },
+    {
+      "type": "list",
+      "text": "Table of Contents",
+      "pageNumber": 5,
+      "items": [
+        "Foreword 15",
+        "THE TWELVE STEPS",
+        "Step One 21",
+        "Step Two 25",
+        "Step Three 34",
+        "Step Four 42",
+        "Step Five 55",
+        "Step Six 63",
+        "Step Seven 70",
+        "Step Eight 77",
+        "Step Nine 83",
+        "Step Ten 88",
+        "Step Eleven 96",
+        "Step Twelve 106",
+        "THE TWELVE TRADITIONS",
+        "Tradition One 129",
+        "Tradition Two 132",
+        "Tradition Three 139",
+        "Tradition Four 146",
+        "Tradition Five 150",
+        "Tradition Six 155",
+        "Tradition Seven 160",
+        "Tradition Eight 166",
+        "Tradition Nine 172",
+        "Tradition Ten 176",
+        "Tradition Eleven 180",
+        "Tradition Twelve 184",
+        "The Twelve Traditions—the Long Form 189"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Foreword",
+      "pageNumber": 15,
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "ALCOHOLICS ANONYMOUS is a worldwide fellowship of more than one hundred thousand* alcoholic men and women who are banded together to solve their common problems and to help fellow sufferers in recovery from that age-old, baffling malady, alcoholism. This book deals with the “Twelve Steps” and the “Twelve Traditions” of Alcoholics Anonymous. It presents an explicit view of the principles by which A.A. members recover and by which their Society functions. A.A.'s Twelve Steps are a group of principles, spiritual in their nature, which, if practiced as a way of life, can expel the obsession to drink and enable the sufferer to become happily and usefully whole. A.A.'s Twelve Traditions apply to the life of the Fellowship itself. They outline the means by which A.A. maintains its unity and relates itself to the world about it, the way it lives and grows. Though the essays which follow were written mainly for members, it is thought by many of A.A.'s friends that these pieces might arouse interest and find application outside of A.A. itself. Many people, nonalcoholics, report that as a result of the practice of A.A.'s Twelve Steps, they have been able to meet other difficulties of life. They think that the Twelve Steps can mean more than sobriety for problem drinkers. They see in them a way to happy and effective living for many, alcoholic or not.",
+      "pageNumber": 15
+    },
+    {
+      "type": "paragraph",
+      "text": "*In 2003 it is estimated that over two million have recovered through A.A.",
+      "pageNumber": 15
+    },
+    {
+      "type": "heading",
+      "text": "THE TWELVE STEPS",
+      "pageNumber": 19,
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "Step One",
+      "pageNumber": 21,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“We admitted we were powerless over alcohol—that our lives had become unmanageable.”",
+      "pageNumber": 21
+    },
+    {
+      "type": "paragraph",
+      "text": "WHO cares to admit complete defeat? Practically no one, of course. Every natural instinct cries out against the idea of personal powerlessness. It is truly awful to admit that, glass in hand, we have warped our minds into such an obsession for destructive drinking that only an act of providence can remove it from us. No other kind of bankruptcy is like this one. Alcohol, now become the rapacious creditor, bleeds us of all self-sufficiency and all will to resist its demands. Once this stark fact is accepted, our bankruptcy as going human concerns is complete. But upon entering A.A. we soon take quite another view of this absolute humiliation. We perceive that only through utter defeat are we able to take our first steps toward liberation and strength. Our admissions of personal powerlessness finally turn out to be firm bedrock upon which happy and purposeful lives may be built.",
+      "pageNumber": 21
+    },
+    {
+      "type": "heading",
+      "text": "Step Two",
+      "pageNumber": 25,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Came to believe that a Power greater than ourselves could restore us to sanity.”",
+      "pageNumber": 25
+    },
+    {
+      "type": "paragraph",
+      "text": "THE moment they read Step Two, most A.A. newcomers are confronted with a dilemma, sometimes a serious one. How often have we heard them cry out, “Look what you people have done to us! You have convinced us that we are alcoholics and that our lives are unmanageable. Having reduced us to a state of absolute helplessness, you now declare that none but a Higher Power can remove our obsession. Some of us won't believe in God, others can't, and still others who do believe that God exists have no faith whatever He will perform this miracle. Yes, you've got us over the barrel, all right—but where do we go from here?”",
+      "pageNumber": 25
+    },
+    {
+      "type": "heading",
+      "text": "Step Three",
+      "pageNumber": 34,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Made a decision to turn our will and our lives over to the care of God, as we understood Him.”",
+      "pageNumber": 34
+    },
+    {
+      "type": "paragraph",
+      "text": "PRACTICING Step Three is like the opening of a door which to all appearances is still closed and locked. All we need is a key, and the decision to swing the door open. There is only one key, and it is called willingness. Once unlocked by willingness, the door opens almost of itself, and looking through it, we shall see a pathway beside which is an inscription. It reads: “This is the way to a faith that works.” In the first two Steps we were engaged in reflection. We saw that we were powerless over alcohol, but we also perceived that faith of some kind, if only in A.A. itself, is possible to anyone. These conclusions did not require action; they required only acceptance.",
+      "pageNumber": 34
+    },
+    {
+      "type": "heading",
+      "text": "Step Four",
+      "pageNumber": 42,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Made a searching and fearless moral inventory of ourselves.”",
+      "pageNumber": 42
+    },
+    {
+      "type": "paragraph",
+      "text": "CREATION gave us instincts for a purpose. Without them we wouldn't be complete human beings. If men and women didn't exert themselves to be secure in their persons, made no effort to harvest food or construct shelter, there would be no survival. If they didn't reproduce, the earth wouldn't be populated. If there were no social instinct, if men cared nothing for the society of one another, there would be no society. So these desires—for the sex relation, for material and emotional security, and for companionship—are perfectly necessary and right, and surely God-given. Yet these instincts, so necessary for our existence, often far exceed their proper functions. Powerfully, blindly, many times subtly, they drive us, dominate us, and insist upon ruling our lives.",
+      "pageNumber": 42
+    },
+    {
+      "type": "heading",
+      "text": "Step Five",
+      "pageNumber": 55,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Admitted to God, to ourselves, and to another human being the exact nature of our wrongs.”",
+      "pageNumber": 55
+    },
+    {
+      "type": "paragraph",
+      "text": "ALL OF A.A.'s Twelve Steps ask us to go contrary to our natural desires . . . they all deflate our egos. When it comes to ego deflation, few Steps are harder to take than Five. But scarcely any Step is more necessary to longtime sobriety and peace of mind than this one. A.A. experience has taught us we cannot live alone with our pressing problems and the character defects which cause or aggravate them. If we have swept the searchlight of Step Four back and forth over our careers, and it has revealed in stark relief those experiences we'd rather not remember, if we have come to know how wrong thinking and action have hurt us and others, then the need to quit living by ourselves with those tormenting ghosts of yesterday gets more urgent than ever. We have to talk to somebody about them.",
+      "pageNumber": 55
+    },
+    {
+      "type": "heading",
+      "text": "Step Six",
+      "pageNumber": 63,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Were entirely ready to have God remove all these defects of character.”",
+      "pageNumber": 63
+    },
+    {
+      "type": "paragraph",
+      "text": "“THIS is the Step that separates the men from the boys.” So declares a well-loved clergyman who happens to be one of A.A.'s greatest friends. He goes on to explain that any person capable of enough willingness and honesty to try repeatedly Step Six on all his faults—without any reservations whatever—has indeed come a long way spiritually, and is therefore entitled to be called a man who is sincerely trying to grow in the image and likeness of his own Creator.",
+      "pageNumber": 63
+    },
+    {
+      "type": "heading",
+      "text": "Step Seven",
+      "pageNumber": 70,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Humbly asked Him to remove our shortcomings.”",
+      "pageNumber": 70
+    },
+    {
+      "type": "paragraph",
+      "text": "SINCE this Step so specifically concerns itself with humility, we should pause here to consider what humility is and what the practice of it can mean to us. Indeed, the attainment of greater humility is the foundation principle of each of A.A.'s Twelve Steps. For without some degree of humility, no alcoholic can stay sober at all. Nearly all A.A.'s have found, too, that unless they develop much more of this precious quality than may be required just for sobriety, they still haven't much chance of becoming truly happy. Without it, they cannot live to much useful purpose, or, in adversity, be able to summon the faith that can meet any emergency.",
+      "pageNumber": 70
+    },
+    {
+      "type": "heading",
+      "text": "Step Eight",
+      "pageNumber": 77,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Made a list of all persons we had harmed, and became willing to make amends to them all.”",
+      "pageNumber": 77
+    },
+    {
+      "type": "paragraph",
+      "text": "STEPS Eight and Nine are concerned with personal relations. First, we take a look backward and try to discover where we have been at fault; next we make a vigorous attempt to repair the damage we have done; and third, having thus cleaned away the debris of the past, we consider how, with our newfound knowledge of ourselves, we may develop the best possible relations with every human being we know. This is a very large order. It is a task which we may perform with increasing skill, but never really finish. Learning how to live in the greatest peace, partnership, and brotherhood with all men and women, of whatever description, is a moving and fascinating adventure.",
+      "pageNumber": 77
+    },
+    {
+      "type": "heading",
+      "text": "Step Nine",
+      "pageNumber": 83,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Made direct amends to such people wherever possible, except when to do so would injure them or others.”",
+      "pageNumber": 83
+    },
+    {
+      "type": "paragraph",
+      "text": "GOOD judgment, a careful sense of timing, courage, and prudence—these are the qualities we shall need when we take Step Nine. After we have made the list of people we have harmed, have reflected carefully upon each instance, and have tried to possess ourselves of the right attitude in which to proceed, we will see that the making of direct amends divides those we should approach into several classes. There will be those who ought to be dealt with just as soon as we become reasonably confident that we can maintain our sobriety.",
+      "pageNumber": 83
+    },
+    {
+      "type": "heading",
+      "text": "Step Ten",
+      "pageNumber": 88,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Continued to take personal inventory and when we were wrong promptly admitted it.”",
+      "pageNumber": 88
+    },
+    {
+      "type": "paragraph",
+      "text": "AS we work the first nine Steps, we prepare ourselves for the adventure of a new life. But when we approach Step Ten we commence to put our A.A. way of living to practical use, day by day, in fair weather or foul. Then comes the acid test: can we stay sober, keep in emotional balance, and live to good purpose under all conditions? A continuous look at our assets and liabilities, and a real desire to learn and grow by this means, are necessities for us. We alcoholics have learned this the hard way.",
+      "pageNumber": 88
+    },
+    {
+      "type": "heading",
+      "text": "Step Eleven",
+      "pageNumber": 96,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Sought through prayer and meditation to improve our conscious contact with God as we understood Him, praying only for knowledge of His will for us and the power to carry that out.”",
+      "pageNumber": 96
+    },
+    {
+      "type": "paragraph",
+      "text": "PRAYER and meditation are our principal means of conscious contact with God. We A.A.'s are active folk, enjoying the satisfactions of dealing with the realities of life, usually for the first time in our lives, and strenuously trying to help the next alcoholic who comes along. So it isn't surprising that we often tend to slight serious meditation and prayer as something not really necessary. To be sure, we feel it is something that might help us to meet an occasional emergency, but at first many of us are apt to regard it as a somewhat mysterious skill of clergymen, from which we may hope to get a secondhand benefit.",
+      "pageNumber": 96
+    },
+    {
+      "type": "heading",
+      "text": "Step Twelve",
+      "pageNumber": 106,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Having had a spiritual awakening as the result of these steps, we tried to carry this message to alcoholics, and to practice these principles in all our affairs.”",
+      "pageNumber": 106
+    },
+    {
+      "type": "paragraph",
+      "text": "THE joy of living is the theme of A.A.'s Twelfth Step, and action is its key word. Here we turn outward toward our fellow alcoholics who are still in distress. Here we experience the kind of giving that asks no rewards. Here we begin to practice all Twelve Steps of the program in our daily lives so that we and those about us may find emotional sobriety. When the Twelfth Step is seen in its full implication, it is really talking about the kind of love that has no price tag on it.",
+      "pageNumber": 106
+    },
+    {
+      "type": "heading",
+      "text": "THE TWELVE TRADITIONS",
+      "pageNumber": 127,
+      "level": 1
+    },
+    {
+      "type": "heading",
+      "text": "Tradition One",
+      "pageNumber": 129,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Our common welfare should come first; personal recovery depends upon A.A. unity.”",
+      "pageNumber": 129
+    },
+    {
+      "type": "paragraph",
+      "text": "THE unity of Alcoholics Anonymous is the most cherished quality our Society has. Our lives, the lives of all to come, depend squarely upon it. We stay whole, or A.A. dies. Without unity, the heart of A.A. would cease to beat; our world arteries would no longer carry the life-giving grace of God; His gift to us would be spent aimlessly. Back again in their caves, alcoholics would reproach us and say, “What a great thing A.A. might have been!”",
+      "pageNumber": 129
+    },
+    {
+      "type": "heading",
+      "text": "Tradition Two",
+      "pageNumber": 132,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“For our group purpose there is but one ultimate authority—a loving God as He may express Himself in our group conscience. Our leaders are but trusted servants; they do not govern.”",
+      "pageNumber": 132
+    },
+    {
+      "type": "paragraph",
+      "text": "WHERE does A.A. get its direction? Who runs it? This, too, is a puzzler for every friend and newcomer. When told that our Society has no president having authority to govern it, no treasurer who can compel the payment of any dues, no board of directors who can cast an erring member into outer darkness, when indeed no A.A. can give another a directive and enforce obedience, our friends gasp and exclaim, “This simply can't be. There must be an angle somewhere.” These practical folk then read Tradition Two, and learn that the sole authority in A.A. is a loving God as He may express Himself in the group conscience.",
+      "pageNumber": 132
+    },
+    {
+      "type": "heading",
+      "text": "Tradition Three",
+      "pageNumber": 139,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“The only requirement for A.A. membership is a desire to stop drinking.”",
+      "pageNumber": 139
+    },
+    {
+      "type": "paragraph",
+      "text": "THIS Tradition is packed with meaning. For A.A. is really saying to every serious drinker, “You are an A.A. member if you say so. You can declare yourself in; nobody can keep you out. No matter who you are, no matter how low you've gone, no matter how grave your emotional complications—even your crimes—we still can't deny you A.A. We don't want to keep you out. We aren't a bit afraid you'll harm us, never mind how twisted or violent you may be. We just want to be sure that you get the same great chance for sobriety that we've had. So you're an A.A. member the minute you declare yourself.”",
+      "pageNumber": 139
+    },
+    {
+      "type": "heading",
+      "text": "Tradition Four",
+      "pageNumber": 146,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Each group should be autonomous except in matters affecting other groups or A.A. as a whole.”",
+      "pageNumber": 146
+    },
+    {
+      "type": "paragraph",
+      "text": "AUTONOMY is a ten-dollar word. But in relation to us, it means very simply that every A.A. group can manage its affairs exactly as it pleases, except when A.A. as a whole is threatened. Comes now the same question raised in Tradition One. Isn't such liberty foolishly dangerous? Over the years, every conceivable deviation from our Twelve Steps and Traditions has been tried. That was sure to be, since we are so largely a band of ego-driven individualists. Children of chaos, we have defiantly played with every brand of fire, only to emerge unharmed and, we think, wiser.",
+      "pageNumber": 146
+    },
+    {
+      "type": "heading",
+      "text": "Tradition Five",
+      "pageNumber": 150,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Each group has but one primary purpose—to carry the message to the alcoholic who still suffers.”",
+      "pageNumber": 150
+    },
+    {
+      "type": "paragraph",
+      "text": "“SHOEMAKER, stick to thy last!”... better do one thing supremely well than many badly. That is the central theme of this Tradition. Around it our Society gathers in unity. The very life of our Fellowship requires the preservation of this principle. Alcoholics Anonymous can be likened to a group of physicians who might find a cure for cancer, and upon whose concerted work would depend the answer for sufferers of this disease.",
+      "pageNumber": 150
+    },
+    {
+      "type": "heading",
+      "text": "Tradition Six",
+      "pageNumber": 155,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“An A.A. group ought never endorse, finance or lend the A.A. name to any related facility or outside enterprise, lest problems of money, property and prestige divert us from our primary purpose.”",
+      "pageNumber": 155
+    },
+    {
+      "type": "paragraph",
+      "text": "THE moment we saw that we had an answer for alcoholism, it was reasonable (or so it seemed at the time) for us to feel that we might have the answer to a lot of other things. The A.A. groups, many thought, could go into business, might finance any enterprise whatever in the total field of alcoholism. In fact, we felt duty-bound to throw the whole weight of the A.A. name behind any meritorious cause.",
+      "pageNumber": 155
+    },
+    {
+      "type": "heading",
+      "text": "Tradition Seven",
+      "pageNumber": 160,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Every A.A. group ought to be fully self-supporting, declining outside contributions.”",
+      "pageNumber": 160
+    },
+    {
+      "type": "paragraph",
+      "text": "SELF-SUPPORTING alcoholics? Who ever heard of such a thing? Yet we find that's what we have to be. This principle is telling evidence of the profound change that A.A. has wrought in all of us. Everybody knows that active alcoholics scream that they have no troubles money can't cure. Always, we've had our hands out. Time out of mind we've been dependent upon somebody, usually money-wise. When a society composed entirely of alcoholics says it's going to pay its bills, that's really news.",
+      "pageNumber": 160
+    },
+    {
+      "type": "heading",
+      "text": "Tradition Eight",
+      "pageNumber": 166,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Alcoholics Anonymous should remain forever nonprofessional, but our service centers may employ special workers.”",
+      "pageNumber": 166
+    },
+    {
+      "type": "paragraph",
+      "text": "ALCOHOLICS ANONYMOUS will never have a professional class. We have gained some understanding of the ancient words “Freely ye have received, freely give.” We have discovered that at the point of professionalism, money and spirituality do not mix. Almost no recovery from alcoholism has ever been brought about by the world's best professionals, whether medical or religious. We do not decry professionalism in other fields, but we accept the sober fact that it does not work for us. Every time we have tried to professionalize our Twelfth Step, the result has been exactly the same: Our single purpose has been defeated.",
+      "pageNumber": 166
+    },
+    {
+      "type": "heading",
+      "text": "Tradition Nine",
+      "pageNumber": 172,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“A.A., as such, ought never be organized; but we may create service boards or committees directly responsible to those they serve.”",
+      "pageNumber": 172
+    },
+    {
+      "type": "paragraph",
+      "text": "WHEN Tradition Nine was first written, it said that “Alcoholics Anonymous needs the least possible organization.” In years since then, we have changed our minds about that. Today, we are able to say with assurance that Alcoholics Anonymous—A.A. as a whole—should never be organized at all. Then, in seeming contradiction, we proceed to create special service boards and committees which in themselves are organized.",
+      "pageNumber": 172
+    },
+    {
+      "type": "heading",
+      "text": "Tradition Ten",
+      "pageNumber": 176,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Alcoholics Anonymous has no opinion on outside issues; hence the A.A. name ought never be drawn into public controversy.”",
+      "pageNumber": 176
+    },
+    {
+      "type": "paragraph",
+      "text": "NEVER since it began has Alcoholics Anonymous been divided by a major controversial issue. Nor has our Fellowship ever publicly taken sides on any question in an embattled world. This, however, has been no earned virtue. It could almost be said that we were born with it, for, as one oldtimer recently declared, “Practically never have I heard a heated religious, political, or reform argument among A.A. members. So long as we don't argue these matters privately, it's a cinch we never shall publicly.”",
+      "pageNumber": 176
+    },
+    {
+      "type": "heading",
+      "text": "Tradition Eleven",
+      "pageNumber": 180,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Our public relations policy is based on attraction rather than promotion; we need always maintain personal anonymity at the level of press, radio and films.”",
+      "pageNumber": 180
+    },
+    {
+      "type": "paragraph",
+      "text": "WITHOUT its legions of well-wishers, A.A. could never have grown as it has. Throughout the world, immense and favorable publicity of every description has been the principal means of bringing alcoholics into our Fellowship. In A.A. offices, clubs, and homes, telephones ring constantly. One voice says, “I read a piece in the newspapers . . .”; another, “We heard a radio program . . .”; and still another, “We saw a moving picture . . .” or “We saw something about A.A. on television. . . .” It is no exaggeration to say that half of A.A.'s membership has been led to us through channels like these.",
+      "pageNumber": 180
+    },
+    {
+      "type": "heading",
+      "text": "Tradition Twelve",
+      "pageNumber": 184,
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "“Anonymity is the spiritual foundation of all our traditions, ever reminding us to place principles before personalities.”",
+      "pageNumber": 184
+    },
+    {
+      "type": "paragraph",
+      "text": "THE spiritual substance of anonymity is sacrifice. Because A.A.'s Twelve Traditions repeatedly ask us to give up personal desires for the common good, we realize that the sacrificial spirit—well symbolized by anonymity—is the foundation of them all. It is A.A.'s proved willingness to make these sacrifices that gives people their high confidence in our future. But in the beginning, anonymity was not born of confidence; it was the child of our early fears.",
+      "pageNumber": 184
+    },
+    {
+      "type": "heading",
+      "text": "Traditions—Long Form",
+      "pageNumber": 189,
+      "level": 1
+    },
+    {
+      "type": "paragraph",
+      "text": "Our A.A. experience has taught us that: One—Each member of Alcoholics Anonymous is but a small part of a great whole. A.A. must continue to live or most of us will surely die. Hence our common welfare comes first. But individual welfare follows close afterward. Two—For our group purpose there is but one ultimate authority—a loving God as He may express Himself in our group conscience. Three—Our membership ought to include all who suffer from alcoholism. Hence we may refuse none who wish to recover. Nor ought A.A. membership ever depend on money or conformity. Any two or three alcoholics gathered together for sobriety may call themselves an A.A. group, provided that, as a group, they have no other affiliation. Four—With respect to its own affairs, each A.A. group should be responsible to no other authority other than its own conscience. But when its plans concern the welfare of neighboring groups also, those groups ought to be consulted. And no group, regional committee, or individual should ever take any action that might greatly affect A.A. as a whole without conferring with the trustees of the General Service Board. On such issues our common welfare is paramount.",
+      "pageNumber": 189
+    }
+  ],
+  "rawTextFull": "TWELVE STEPS and TWELVE TRADITIONS TWELVE STEPS and TWELVE TRADITIONS ALCOHOLICS ANONYMOUS® WORLD SERVICES, INC. BOX 459, GRAND CENTRAL STATION NEW YORK, NY 10163 Copyright © 1952, 1953, 1981 by The A.A. Grapevine, Inc. and Alcoholics Anonymous Publishing (now known as Alcoholics Anonymous World Services, Inc.) All rights reserved First Printing, April 1953 Sixty-fourth Printing, January 2003 Windows Help version, July 1994* Electronic .PDF version, September 2005+ This edition is NOT A.A. General Service Conference approved literature ALCOHOLICS ANONYMOUS and A.A. are registered trademarks® of A.A. World Services, Inc. ISBN 0-916856-01-1 Library of Congress Catalog Card No. 53-5454 Printed in the United States of America * Transcribed by “Mr. D.”. Software development by cyb. + .PDF version based upon the text of the Windows Help version and published by ARID Media. A.A. World Services and its subsidiaries were not involved within the production of this specific work. Contents Foreword 15 THE TWELVE STEPS Step One 21 “We admitted we were powerless over alcohol—that our lives had become unmanageable.” WHO cares to admit complete defeat? Admission of powerlessness is the first step in liberation. Relation of humility to sobriety. Mental obsession plus physical allergy. Why must every A.A. hit bottom? Step Two 25 “Came to believe that a Power greater than ourselves could restore us to sanity.” What can we believe in? A.A. does not demand belief; Twelve Steps are only suggestions. Importance of an open mind. Variety of ways to faith. Substitution of A.A. as Higher Power. Plight of the disillusioned. Roadblocks of indifference and prejudice. Lost faith found in A.A. Problems of intellectuality and self-sufficiency. Negative and positive thinking. Self-righteousness. Defiance is an outstanding characteristic of alcoholics. Step Two is a rallying point to sanity. Right relation to God. Step Three 34 “Made a decision to turn our will and our lives over to the care of God, as we understood Him.” Step Three is like opening of a locked door. How shall we let God into our lives? Willingness is the key. Dependence as a means to independence. Dangers of self-sufficiency. Turning our will over to Higher Power. Misuse of willpower. Sustained and personal exertion necessary to conform to God's will. Step Four 42 “Made a searching and fearless moral inventory of ourselves.” How instincts can exceed their proper function. Step Four is an effort to discover our liabilities. Basic problem of extremes in instinctive drives. Misguided moral inventory can result in guilt, grandiosity, or blaming others. Assets can be noted with liabilities. Self-justification is dangerous. Willingness to take inventory brings light and new confidence. Step Four is beginning of lifetime practice. Common symptoms of emotional insecurity are worry, anger, self-pity, and depression. Inventory reviews relationships. Importance of thoroughness. Step Five 55 “Admitted to God, to ourselves, and to another human being the exact nature of our wrongs.” Twelve Steps deflate ego. Step Five is difficult but necessary to sobriety and peace of mind. Confession is an ancient discipline. Without fearless admission of defects, few could stay sober. What do we receive from Step Five? Beginning of true kinship with man and God. Lose sense of isolation, receive forgiveness and give it; learn humility; gain honesty and realism about ourselves. Necessity for complete honesty. Danger of rationalization. How to choose the person in whom to confide. Results are tranquility and consciousness of God. Oneness with God and man prepares us for following Steps. Step Six 63 “Were entirely ready to have God remove all these defects of character.” Step Six necessary to spiritual growth. The beginning of a lifetime job. Recognition of difference between striving for objective—and perfection. Why we must keep trying. “Being ready” is all-important. Necessity of taking action. Delay is dangerous. Rebellion may be fatal. Point at which we abandon limited objectives and move toward God's will for us. Step Seven 70 “Humbly asked Him to remove our shortcomings.” What is humility? What can it mean to us? The avenue to true freedom of the human spirit. Necessary aid to survival. Value of ego-puncturing. Failure and misery transformed by humility. Strength from weakness. Pain is the admission price to new life. Self-centered fear chief activator of defects. Step Seven is change in attitude which permits us to move out of ourselves toward God. Step Eight 77 “Made a list of all persons we had harmed, and became willing to make amends to them all.” This and the next two Steps are concerned with personal relations. Learning to live with others is a fascinating adventure. Obstacles: reluctance to forgive; nonadmission of wrongs to others; purposeful forgetting. Necessity of exhaustive survey of past. Deepening insight results from thoroughness. Kinds of harm done to others. Avoiding extreme judgments. Taking the objective view. Step Eight is the beginning of the end of isolation. Step Nine 83 “Made direct amends to such people wherever possible, except when to do so would injure them or others.” A tranquil mood is the first requisite for good judgment. Good timing is important in making amends. What is courage? Prudence means taking calculated chances. Amends begin when we join A.A. Peace of mind cannot be bought at the expense of others. Need for discretion. Readiness to take consequences of our past and to take responsibility for well-being of others is spirit of Step Nine. Step Ten 88 “Continued to take personal inventory and when we were wrong promptly admitted it.” Can we stay sober and keep emotional balance under all conditions? Self-searching becomes a regular habit. Admit, accept, and patiently correct defects. Emotional hangover. When past is settled with, present challenges can be met. Varieties of inventory. Anger, resentments, jealousy, envy, self-pity, hurt pride—all led to the bottle. Selfrestraint first objective. Insurance against “big-shot-ism.” Let's look at credits as well as debits. Examination of motives. Step Eleven 96 “Sought through prayer and meditation to improve our conscious contact with God as we understood Him, praying only for knowledge of His will for us and the power to carry that out.” Meditation and prayer main channels to Higher Power. Connection between self-examination and meditation and prayer. An unshakable foundation for life. How shall we meditate? Meditation has no boundaries. An individual adventure. First result is emotional balance. What about prayer? Daily petitions for understanding of God's will and grace to carry it out. Actual results of prayer are beyond question. Rewards of meditation and prayer. Step Twelve 106 “Having had a spiritual awakening as the result of these steps, we tried to carry this message to alcoholics, and to practice these principles in all our affairs.” Joy of living is the theme of the Twelfth Step. Action its keyword. Giving that asks no reward. Love that has no price tag. What is spiritual awakening? A new state of consciousness and being is received as a free gift. Readiness to receive free gift lies in practice of Twelve Steps. The magnificent reality. Rewards of helping other alcoholics. Kinds of Twelfth Step work. Problems of Twelfth Step work. What about the practice of these principles in all our affairs? Monotony, pain and calamity turned to good use by practice of Steps. Difficulties of practice. “Two-stepping.” Switch to “twelve-stepping” and demonstrations of faith. Growing spiritually is the answer to our problems. Placing spiritual growth first. Domination and overdependence. Putting our lives on give-and-take basis. Dependence upon God necessary to recovery of alcoholics. “Practicing these principles in all our affairs”: Domestic relations in A.A. Outlook upon material matters changes. So do feelings about personal importance. Instincts restored to true purpose. Understanding is key to right attitudes, right action key to good living. THE TWELVE TRADITIONS Tradition One 129 “Our common welfare should come first; personal recovery depends upon A.A. unity.” Without unity, A.A. dies. Individual liberty, yet great unity. Key to paradox: each A.A.'s life depends on obedience to spiritual principles. The group must survive or the individual will not. Common welfare comes first. How best to live and work together as groups. Tradition Two 132 “For our group purpose there is but one ultimate authority—a loving God as He may express Himself in our group conscience. Our leaders are but trusted servants; they do not govern.” Where does A.A. get its direction? Sole authority in A.A. is loving God as He may express Himself in the group conscience. Formation of a group. Growing pains. Rotating committees are servants of the group. Leaders do not govern, they serve. Does A.A. have a real leadership? “Elder statesmen” and “bleeding deacons.” The group conscience speaks. Tradition Three 139 “The only requirement for A.A. membership is a desire to stop drinking.” Early intolerance based on fear. To take away any alcoholic's chance an A.A. was sometimes to pronounce his death sentence. Membership regulations abandoned. Two examples of experience. Any alcoholic is a member of A.A. when he says so. Tradition Four 146 “Each group should be autonomous except in matters affecting other groups or A.A. as a whole.” Every group manages its affairs as it pleases, except when A.A. as a whole is threatened. Is such liberty dangerous? The group, like the individual, must eventually conform to principles that guarantee survival. Two storm signals— a group ought not do anything which would injure A.A. as a whole, nor affiliate itself with outside interests. An example: the “A.A. Center” that didn't work. Tradition Five 150 “Each group has but one primary purpose—to carry the message to the alcoholic who still suffers.” Better do one thing well than many badly. The life of our Fellowship depends on this principle. The ability of each A.A. to identify himself with and bring recovery to the newcomer is a gift from God . . . passing on this gift to others is our one aim. Sobriety can't be kept unless it is given away. Tradition Six 155 “An A.A. group ought never endorse, finance or lend the A.A. name to any related facility or outside enterprise, lest problems of money, property and prestige divert us from our primary purpose.” Experience proved that we could not endorse any related enterprise, no matter how good. We could not be all things to all men. We saw that we could not lend the A.A. name to any outside activity. Tradition Seven 160 “Every A.A. group ought to be fully self-supporting, declining outside contributions.” No A.A. Tradition had the labor pains this one did. Collective poverty initially a matter of necessity. Fear of exploitation. Necessity of separating the spiritual from the material. Decision to subsist on A.A. voluntary contributions only. Placing the responsibility of supporting A.A. headquarters directly upon A.A. members. Bare running expenses plus a prudent reserve is headquarters policy. Tradition Eight 166 “Alcoholics Anonymous should remain forever nonprofessional, but our service centers may employ special workers.” You can't mix the Twelfth Step and money. Line of cleavage between voluntary Twelfth Step work and paid-for services. A.A. could not function without full-time service workers. Professional workers are not professional A.A.'s. Relation of A.A. to industry, education, etc. Twelfth Step work is never paid for, but those who labor in service for us are worthy of their hire. Tradition Nine 172 “A.A., as such, ought never be organized; but we may create service boards or committees directly responsible to those they serve.” Special service boards and committees. The General Service Conference, the board of trustees, and group committees cannot issue directives to A.A. members or groups. A.A.'s can't be dictated to—individually or collectively. Absence of coercion works because unless each A.A. follows suggested Steps to recovery, he signs his own death warrant. Same condition applies to the group. Suffering and love are A.A.'s disciplinarians. Difference between spirit of authority and spirit of service. Aim of our services is to bring sobriety within reach of all who want it. Tradition Ten 176 “Alcoholics Anonymous has no opinion on outside issues; hence the A.A. name ought never be drawn into public controversy.” A.A. does not take sides in any public controversy. Reluctance to fight is not a special virtue. Survival and spread of A.A. are our primary aims. Lessons learned from Washingtonian movement. Tradition Eleven 180 “Our public relations policy is based on attraction rather than promotion; we need always maintain personal anonymity at the level of press, radio and films.” Public relations are important to A.A. Good public relations save lives. We seek publicity for A.A. principles, not A.A. members. The press has cooperated. Personal anonymity at the public level is the cornerstone of our public relations policy. Eleventh Tradition is a constant reminder that personal ambition has no place in A.A. Each member becomes an active guardian of our Fellowship. Tradition Twelve 184 “Anonymity is the spiritual foundation of all our traditions, ever reminding us to place principles before personalities.” Spiritual substance of anonymity is sacrifice. Subordinating personal aims to the common good is the essence of all Twelve Traditions. Why A.A. could not remain a secret society. Principles come before personalities. One hundred percent anonymity at the public level. Anonymity is real humility. The Twelve Traditions—the Long Form 189"
+}
