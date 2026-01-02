@@ -1,93 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Twelve Steps Book Study</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="app" id="app">
-      <aside class="sidebar" id="sidebar">
-        <div class="brand">
-          <div class="brand-mark">Book Study</div>
-          <div class="brand-subtitle">Two editions, one study space</div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121b1a" />
+  <title>Study Guide PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">AA Study Guide</p>
+        <h1>Build your personal glossary while you read.</h1>
+        <p class="subhead">Select any phrase to define it, then search for every instance across the library.</p>
+      </div>
+      <div class="hero-status" id="statusLine">Loading sources...</div>
+    </header>
+
+    <main class="app-grid">
+      <aside class="panel sources">
+        <div class="panel-header">
+          <h2>Sources</h2>
+          <button id="refreshBtn" class="ghost" type="button">Refresh</button>
         </div>
-
-        <section class="panel book-panel">
-          <div class="panel-title">Book</div>
-          <label class="field">
-            <span class="field-label">Choose edition</span>
-            <select id="bookSelect" aria-label="Choose edition"></select>
+        <div id="sourceList" class="source-list"></div>
+        <div id="localFallback" class="local-fallback hidden">
+          <p id="localFallbackMessage" class="panel-note"></p>
+          <label class="file-btn">
+            Choose data folder
+            <input id="folderInput" type="file" webkitdirectory directory multiple />
           </label>
-          <div class="book-meta">
-            <div class="book-title" id="bookTitle"></div>
-            <div class="book-author" id="bookAuthor"></div>
-            <div class="book-subject" id="bookSubject"></div>
+        </div>
+        <div class="toc">
+          <div class="toc-header">
+            <h3>Table of Contents</h3>
+            <div id="tocMeta" class="toc-meta">Select a source</div>
           </div>
-          <div class="progress">
-            <div class="progress-track">
-              <div class="progress-fill" id="progressFill"></div>
-            </div>
-            <div class="progress-label" id="progressLabel"></div>
-          </div>
-          <div class="button-row">
-            <button class="btn" id="continueBtn" type="button">Continue</button>
-            <button class="btn ghost" id="resetBtn" type="button">Reset</button>
-          </div>
-        </section>
-
-        <section class="panel search-panel">
-          <div class="panel-title">Search</div>
-          <label class="field">
-            <span class="field-label">Find a phrase</span>
-            <div class="search-row">
-              <input id="searchInput" type="search" placeholder="Search this book" />
-              <button class="icon-btn" id="clearSearch" type="button" aria-label="Clear search">
-                Clear
-              </button>
-            </div>
-          </label>
-          <div class="search-meta" id="searchCount" role="status" aria-live="polite"></div>
-        </section>
-
-        <section class="panel filter-panel">
-          <div class="panel-title">Filter</div>
-          <div class="chip-row" id="filterChips">
-            <button class="chip active" data-filter="all" type="button">All</button>
-            <button class="chip" data-filter="steps" type="button">Steps</button>
-            <button class="chip" data-filter="traditions" type="button">Traditions</button>
-          </div>
-        </section>
-
-        <section class="panel toc-panel">
-          <div class="panel-title">Contents</div>
-          <ul class="toc-list" id="tocList"></ul>
-        </section>
-
-        <section class="panel notes-panel">
-          <div class="panel-title">Recent Notes</div>
-          <ul class="notes-list" id="notesList"></ul>
-        </section>
+          <div id="tocList" class="toc-list"></div>
+        </div>
+        <div class="panel-note">
+          Add new JSON files to <code>data/</code> and list them in <code>data/index.json</code>.
+        </div>
       </aside>
 
-      <main class="content">
-        <header class="content-header">
+      <section class="panel reader">
+        <div class="reader-header">
           <div>
-            <div class="eyebrow" id="contentEyebrow">Reading</div>
-            <h1 id="contentTitle"></h1>
-            <div class="content-meta" id="contentMeta"></div>
+            <div class="reader-label">Active reading</div>
+            <div id="activeTitle" class="reader-title">Select a source</div>
+            <div id="activeMeta" class="reader-meta"></div>
           </div>
-          <div class="content-actions">
-            <button class="btn ghost" id="focusToggle" type="button">Focus</button>
+        </div>
+
+        <article id="content" class="reader-content" tabindex="0"></article>
+
+        <details class="tools" id="toolsPanel">
+          <summary>Study tools</summary>
+          <p class="panel-note">Search the library or save definitions after you finish reading a section.</p>
+          <form id="searchForm" class="search-bar">
+            <input id="searchInput" type="search" placeholder="Search a word or phrase" autocomplete="off" />
+            <button class="primary" type="submit">Search</button>
+            <button class="ghost" type="button" id="clearSearchBtn">Clear</button>
+          </form>
+          <div id="searchSummary" class="search-summary">Search across all sources.</div>
+          <div id="resultsList" class="results-list"></div>
+          <div class="panel-header">
+            <h2>Definition Bank</h2>
           </div>
-        </header>
-        <section class="sections" id="sections"></section>
-        <button class="floating-btn" id="toTopBtn" type="button" aria-label="Back to top">
-          Top
-        </button>
-      </main>
+          <p class="panel-note">Select text in the reader to add a definition or edit an existing one.</p>
+          <div id="definitionsList" class="definitions-list"></div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <section id="selectionPanel" class="selection-panel hidden" aria-live="polite">
+    <div class="selection-header">
+      <div class="selection-title">Define selection</div>
+      <button id="cancelSelectionBtn" class="icon-btn" type="button" aria-label="Close">x</button>
     </div>
-    <script src="app.js" defer></script>
-  </body>
+    <div id="selectionText" class="selection-text"></div>
+    <label class="field">
+      <span>Definition</span>
+      <textarea id="definitionInput" rows="3" placeholder="Add a short definition"></textarea>
+    </label>
+    <div class="selection-actions">
+      <button id="saveDefinitionBtn" type="button" class="primary">Save definition</button>
+      <div id="definitionError" class="form-error"></div>
+    </div>
+  </section>
+
+  <noscript class="noscript">This app needs JavaScript enabled to search and save definitions.</noscript>
+  <script src="app.js"></script>
+</body>
 </html>

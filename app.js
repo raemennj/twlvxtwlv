@@ -1,650 +1,789 @@
-const BOOKS = [
-  {
-    id: "source-a",
-    label: "Twelve Steps and Twelve Traditions (Source A)",
-    file: "data/twlvxtwlv.json"
-  },
-  {
-    id: "source-b",
-    label: "Twelve Steps and Twelve Traditions (Source B)",
-    file: "data/twelve_steps_structured.json"
-  }
-];
-
-const elements = {
-  bookSelect: document.getElementById("bookSelect"),
-  bookTitle: document.getElementById("bookTitle"),
-  bookAuthor: document.getElementById("bookAuthor"),
-  bookSubject: document.getElementById("bookSubject"),
-  progressFill: document.getElementById("progressFill"),
-  progressLabel: document.getElementById("progressLabel"),
-  continueBtn: document.getElementById("continueBtn"),
-  resetBtn: document.getElementById("resetBtn"),
-  searchInput: document.getElementById("searchInput"),
-  clearSearch: document.getElementById("clearSearch"),
-  searchCount: document.getElementById("searchCount"),
-  filterChips: document.getElementById("filterChips"),
-  tocList: document.getElementById("tocList"),
-  notesList: document.getElementById("notesList"),
-  contentTitle: document.getElementById("contentTitle"),
-  contentMeta: document.getElementById("contentMeta"),
-  contentEyebrow: document.getElementById("contentEyebrow"),
-  focusToggle: document.getElementById("focusToggle"),
-  toTopBtn: document.getElementById("toTopBtn"),
-  sections: document.getElementById("sections")
+﻿const state = {
+  sources: [],
+  sourceById: new Map(),
+  paragraphIndex: [],
+  activeSourceId: null,
+  searchTerm: '',
+  definitions: [],
+  selectionText: ''
 };
 
-const appState = {
-  currentBookId: BOOKS[0].id,
-  filter: "all",
-  query: "",
-  cache: {},
-  observer: null,
-  firstSectionId: null,
-  tocMap: new Map(),
-  activeToc: null
-};
+const elements = {};
 
-function init() {
-  const focusPref = localStorage.getItem("book-study:focus");
-  if (focusPref === "1") {
-    document.body.classList.add("focus");
-  }
+document.addEventListener('DOMContentLoaded', () => {
+  cacheElements();
+  bindEvents();
+  state.definitions = loadDefinitions();
+  renderDefinitions();
+  loadSources();
+  registerServiceWorker();
+});
 
-  const savedBook = localStorage.getItem("book-study:last-book");
-  if (savedBook && BOOKS.some((book) => book.id === savedBook)) {
-    appState.currentBookId = savedBook;
-  }
-
-  BOOKS.forEach((book) => {
-    const option = document.createElement("option");
-    option.value = book.id;
-    option.textContent = book.label;
-    elements.bookSelect.appendChild(option);
-  });
-  elements.bookSelect.value = appState.currentBookId;
-
-  elements.bookSelect.addEventListener("change", (event) => {
-    appState.currentBookId = event.target.value;
-    appState.query = "";
-    elements.searchInput.value = "";
-    updateClearSearchButton();
-    localStorage.setItem("book-study:last-book", appState.currentBookId);
-    render();
-  });
-
-  elements.searchInput.addEventListener("input", (event) => {
-    appState.query = event.target.value.trim();
-    updateClearSearchButton();
-    renderSections();
-  });
-
-  elements.searchInput.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      appState.query = "";
-      elements.searchInput.value = "";
-      updateClearSearchButton();
-      renderSections();
-    }
-  });
-
-  elements.clearSearch.addEventListener("click", () => {
-    appState.query = "";
-    elements.searchInput.value = "";
-    updateClearSearchButton();
-    renderSections();
-    elements.searchInput.focus();
-  });
-
-  elements.filterChips.addEventListener("click", (event) => {
-    const chip = event.target.closest(".chip");
-    if (!chip) {
-      return;
-    }
-    elements.filterChips.querySelectorAll(".chip").forEach((button) => {
-      button.classList.toggle("active", button === chip);
-    });
-    appState.filter = chip.dataset.filter;
-    renderSections();
-  });
-
-  elements.continueBtn.addEventListener("click", () => {
-    const state = loadBookState(appState.currentBookId);
-    const targetId = state.lastSectionId || appState.firstSectionId;
-    if (targetId) {
-      const target = document.getElementById(`section-${targetId}`);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-  });
-
-  elements.resetBtn.addEventListener("click", () => {
-    if (!confirm("Reset notes and progress for this book?")) {
-      return;
-    }
-    const state = loadBookState(appState.currentBookId);
-    state.notes = {};
-    state.read = {};
-    state.lastSectionId = null;
-    saveBookState(appState.currentBookId, state);
-    renderSections();
-    updateNotesList();
-    updateProgress();
-  });
-
-  elements.focusToggle.addEventListener("click", () => {
-    document.body.classList.toggle("focus");
-    updateFocusButton();
-  });
-
-  elements.toTopBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  window.addEventListener("scroll", () => {
-    const show = window.scrollY > 280;
-    elements.toTopBtn.classList.toggle("visible", show);
-  });
-
-  updateFocusButton();
-  updateClearSearchButton();
-  render();
+function cacheElements() {
+  elements.statusLine = document.getElementById('statusLine');
+  elements.sourceList = document.getElementById('sourceList');
+  elements.localFallback = document.getElementById('localFallback');
+  elements.localFallbackMessage = document.getElementById('localFallbackMessage');
+  elements.folderInput = document.getElementById('folderInput');
+  elements.tocList = document.getElementById('tocList');
+  elements.tocMeta = document.getElementById('tocMeta');
+  elements.activeTitle = document.getElementById('activeTitle');
+  elements.activeMeta = document.getElementById('activeMeta');
+  elements.searchForm = document.getElementById('searchForm');
+  elements.searchInput = document.getElementById('searchInput');
+  elements.searchSummary = document.getElementById('searchSummary');
+  elements.resultsList = document.getElementById('resultsList');
+  elements.content = document.getElementById('content');
+  elements.refreshBtn = document.getElementById('refreshBtn');
+  elements.clearSearchBtn = document.getElementById('clearSearchBtn');
+  elements.definitionsList = document.getElementById('definitionsList');
+  elements.selectionPanel = document.getElementById('selectionPanel');
+  elements.selectionText = document.getElementById('selectionText');
+  elements.definitionInput = document.getElementById('definitionInput');
+  elements.definitionError = document.getElementById('definitionError');
+  elements.saveDefinitionBtn = document.getElementById('saveDefinitionBtn');
+  elements.cancelSelectionBtn = document.getElementById('cancelSelectionBtn');
 }
 
-function storageKey(bookId) {
-  return `book-study:${bookId}`;
+function bindEvents() {
+  elements.searchForm.addEventListener('submit', onSearchSubmit);
+  elements.clearSearchBtn.addEventListener('click', clearSearch);
+  elements.refreshBtn.addEventListener('click', () => loadSources(true));
+  elements.content.addEventListener('mouseup', handleSelection);
+  elements.content.addEventListener('keyup', handleSelection);
+  if (elements.folderInput) {
+    elements.folderInput.addEventListener('change', handleFolderSelection);
+  }
+  elements.saveDefinitionBtn.addEventListener('click', saveDefinition);
+  elements.cancelSelectionBtn.addEventListener('click', hideSelectionPanel);
+  elements.definitionInput.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+      saveDefinition();
+    }
+  });
 }
 
-function loadBookState(bookId) {
-  const raw = localStorage.getItem(storageKey(bookId));
-  if (!raw) {
-    return { notes: {}, read: {}, lastSectionId: null };
+async function loadSources(forceReload) {
+  setStatus('Loading sources...');
+  hideLocalFallback();
+  const indexData = await fetchIndex(forceReload);
+  const files = Array.isArray(indexData.files) ? indexData.files : [];
+  if (!files.length) {
+    if (location.protocol === 'file:') {
+      showLocalFallback(
+        'This page is opened from disk, so the browser blocks loading JSON files directly. Choose the data folder to load your texts.'
+      );
+    }
+    setStatus('No sources found. Add files to data/index.json.');
+    elements.sourceList.innerHTML = '';
+    elements.content.innerHTML = '';
+    renderToc(null);
+    return;
   }
+
+  const results = await Promise.allSettled(
+    files.map((file) => loadSourceFile(file, forceReload))
+  );
+
+  const sources = [];
+  results.forEach((result) => {
+    if (result.status === 'fulfilled') {
+      sources.push(result.value);
+    }
+  });
+
+  applySources(sources);
+}
+
+async function fetchIndex(forceReload) {
   try {
-    const parsed = JSON.parse(raw);
-    return {
-      notes: parsed.notes || {},
-      read: parsed.read || {},
-      lastSectionId: parsed.lastSectionId || null
-    };
-  } catch (error) {
-    return { notes: {}, read: {}, lastSectionId: null };
+    const url = forceReload ? `data/index.json?ts=${Date.now()}` : 'data/index.json';
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('index not found');
+    return await res.json();
+  } catch (err) {
+    return { files: [] };
   }
 }
 
-function saveBookState(bookId, data) {
-  localStorage.setItem(storageKey(bookId), JSON.stringify(data));
-}
-
-async function loadBook(bookId) {
-  if (appState.cache[bookId]) {
-    return appState.cache[bookId];
-  }
-  const bookConfig = BOOKS.find((book) => book.id === bookId);
-  if (!bookConfig) {
-    throw new Error("Book configuration not found.");
-  }
-  let response;
-  try {
-    response = await fetch(bookConfig.file);
-  } catch (error) {
-    throw new Error(
-      "Unable to load book data. Start a local web server in this folder and open http://localhost:8080."
-    );
-  }
-  if (!response.ok) {
-    throw new Error(`Unable to load book data (${response.status}).`);
-  }
-  const data = await response.json();
-  const prepared = prepareBook(data, bookConfig);
-  appState.cache[bookId] = prepared;
-  return prepared;
-}
-
-function normalizeText(text) {
-  if (!text) {
-    return "";
-  }
-  return text
-    .replace(/\u0192\?o/g, "\"")
-    .replace(/\u0192\?\?/g, "\"")
-    .replace(/\u0192\?/g, "-")
-    .replace(/\u2013/g, "-")
-    .replace(/\u2014/g, "-")
-    .replace(/\u00a0/g, " ");
-}
-
-function prepareBook(data, config) {
-  let currentGroup = "front";
-  let currentHeadingKey = null;
-  const sections = data.sections.map((section, index) => {
-    const key = String(index);
-    const text = normalizeText(section.text);
-    const type = section.type || "paragraph";
-    if (type === "heading") {
-      currentHeadingKey = key;
-      const lower = text.toLowerCase();
-      if (lower.includes("twelve steps")) {
-        currentGroup = "steps";
-      } else if (lower.includes("twelve traditions")) {
-        currentGroup = "traditions";
-      } else if (lower.startsWith("tradition")) {
-        currentGroup = "traditions";
-      } else if (lower.startsWith("step")) {
-        currentGroup = "steps";
-      }
-    }
-    return {
-      key,
-      type,
-      text,
-      items: section.items ? section.items.map(normalizeText) : [],
-      level: section.level || 2,
-      pageNumber: section.pageNumber,
-      group: currentGroup,
-      anchorKey: currentHeadingKey || key
-    };
-  });
-
+async function loadSourceFile(file, forceReload) {
+  const url = forceReload ? `${file}?ts=${Date.now()}` : file;
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error('file load failed');
+  const json = await res.json();
+  const sections = Array.isArray(json.sections) ? json.sections : [];
   return {
-    id: config.id,
-    label: config.label,
-    metadata: data.metadata || {},
-    sections
+    id: file,
+    title: json.title || file,
+    sections: normalizeSections(sections)
   };
 }
 
-function render() {
-  loadBook(appState.currentBookId)
-    .then((book) => {
-      updateHeader(book);
-      renderSections();
-      updateNotesList();
-    })
-    .catch((error) => {
-      renderLoadError(error);
-    });
-}
-
-function updateHeader(book) {
-  elements.bookTitle.textContent = book.metadata.title || book.label;
-  elements.bookAuthor.textContent = book.metadata.author || "";
-  elements.bookSubject.textContent = book.metadata.subject || "";
-  elements.contentTitle.textContent = book.metadata.title || book.label;
-  elements.contentEyebrow.textContent = book.label;
-  const pageCount = book.metadata.pageCount ? `${book.metadata.pageCount} pages` : "";
-  const author = book.metadata.author ? `By ${book.metadata.author}` : "";
-  const date = book.metadata.creationDate ? `Created ${book.metadata.creationDate}` : "";
-  const metaPieces = [author, pageCount, date].filter(Boolean);
-  elements.contentMeta.textContent = metaPieces.join(" | ");
-}
-
-function buildToc(book, sections) {
-  elements.tocList.innerHTML = "";
-  appState.tocMap = new Map();
-  appState.activeToc = null;
-  const fragment = document.createDocumentFragment();
-  (sections || book.sections)
-    .filter((section) => section.type === "heading")
-    .forEach((section) => {
-      const item = document.createElement("li");
-      item.textContent = section.text;
-      item.dataset.target = `section-${section.key}`;
-      item.dataset.level = section.level || 2;
-      item.tabIndex = 0;
-      item.setAttribute("role", "button");
-      item.setAttribute("aria-label", `Go to ${section.text}`);
-      appState.tocMap.set(section.key, item);
-      const handleScroll = () => {
-        const target = document.getElementById(item.dataset.target);
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      };
-      item.addEventListener("click", handleScroll);
-      item.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          handleScroll();
-        }
-      });
-      fragment.appendChild(item);
-    });
-  elements.tocList.appendChild(fragment);
-}
-
-function renderSections() {
-  loadBook(appState.currentBookId)
-    .then((book) => {
-      const query = appState.query;
-      const state = loadBookState(appState.currentBookId);
-      elements.sections.innerHTML = "";
-      const fragment = document.createDocumentFragment();
-
-      const filtered = book.sections.filter((section) => matchesFilter(section));
-      const visible = query ? filtered.filter((section) => matchesQuery(section, query)) : filtered;
-      appState.firstSectionId = visible.length > 0 ? visible[0].key : null;
-
-      if (visible.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "section section--empty";
-        empty.innerHTML = "<p class=\"section-paragraph\">No matches. Try clearing search or changing filters.</p>";
-        fragment.appendChild(empty);
-      } else {
-        visible.forEach((section, index) => {
-          const sectionEl = buildSection(section, state, query, index);
-          fragment.appendChild(sectionEl);
-        });
-      }
-
-      elements.sections.appendChild(fragment);
-      elements.searchCount.textContent = query
-        ? `${visible.length} match${visible.length === 1 ? "" : "es"} of ${filtered.length}`
-        : `${filtered.length} sections`;
-      buildToc(book, filtered);
-      if (visible.length > 0) {
-        setActiveToc(visible[0].anchorKey);
-      }
-      updateContinueButton(state);
-      updateObserver();
-      updateProgress();
-    })
-    .catch((error) => {
-      renderLoadError(error);
-    });
-}
-
-function matchesFilter(section) {
-  if (appState.filter === "all") {
-    return true;
-  }
-  return section.group === appState.filter;
-}
-
-function matchesQuery(section, query) {
-  if (!query) {
-    return true;
-  }
-  const needle = query.toLowerCase();
-  if ((section.text || "").toLowerCase().includes(needle)) {
-    return true;
-  }
-  return (section.items || []).some((item) => item.toLowerCase().includes(needle));
-}
-
-function buildSection(section, state, query, index) {
-  const sectionEl = document.createElement("article");
-  sectionEl.className = "section";
-  sectionEl.id = `section-${section.key}`;
-  sectionEl.dataset.sectionId = section.key;
-  sectionEl.dataset.anchorId = section.anchorKey;
-  sectionEl.style.animationDelay = `${Math.min(index * 40, 320)}ms`;
-
-  if (state.read[section.key]) {
-    sectionEl.classList.add("read");
-  }
-  if (state.notes[section.key]) {
-    sectionEl.classList.add("section--note-open");
+function applySources(sources) {
+  if (!sources.length) {
+    setStatus('No sources loaded.');
+    elements.sourceList.innerHTML = '';
+    elements.content.innerHTML = '';
+    renderToc(null);
+    renderSearchSummary(0, 0);
+    renderDefinitions();
+    return;
   }
 
-  if (section.type === "heading") {
-    const heading = document.createElement("h2");
-    heading.className = `section-heading level-${section.level || 2}`;
-    heading.innerHTML = highlightText(section.text, query);
-    sectionEl.appendChild(heading);
-  } else if (section.type === "paragraph") {
-    const paragraph = document.createElement("p");
-    paragraph.className = "section-paragraph";
-    paragraph.innerHTML = highlightText(section.text, query);
-    sectionEl.appendChild(paragraph);
-  } else if (section.type === "list") {
-    const listTitle = document.createElement("p");
-    listTitle.className = "section-paragraph";
-    listTitle.innerHTML = highlightText(section.text, query);
-    sectionEl.appendChild(listTitle);
-
-    const list = document.createElement("ul");
-    list.className = "section-list";
-    section.items.forEach((item) => {
-      const li = document.createElement("li");
-      li.innerHTML = highlightText(item, query);
-      list.appendChild(li);
-    });
-    sectionEl.appendChild(list);
+  state.sources = sources;
+  state.sourceById = new Map(sources.map((source) => [source.id, source]));
+  if (!state.activeSourceId || !state.sourceById.has(state.activeSourceId)) {
+    state.activeSourceId = sources[0] ? sources[0].id : null;
   }
 
-  const actions = document.createElement("div");
-  actions.className = "section-actions";
-  const meta = document.createElement("div");
-  const pageLabel = section.pageNumber ? `Page ${section.pageNumber}` : "Section";
-  const groupLabel = section.group === "steps" ? "Steps" : section.group === "traditions" ? "Traditions" : "Front Matter";
-  meta.textContent = `${pageLabel} | ${groupLabel}`;
-
-  const status = document.createElement("div");
-  status.className = "section-status";
-  status.textContent = state.read[section.key] ? "Read" : "Unread";
-
-  const noteToggle = document.createElement("button");
-  noteToggle.className = "note-toggle";
-  noteToggle.type = "button";
-  noteToggle.setAttribute("aria-expanded", String(sectionEl.classList.contains("section--note-open")));
-  updateNoteToggle(noteToggle, sectionEl.classList.contains("section--note-open"));
-  noteToggle.addEventListener("click", () => {
-    sectionEl.classList.toggle("section--note-open");
-    updateNoteToggle(noteToggle, sectionEl.classList.contains("section--note-open"));
-  });
-
-  actions.appendChild(meta);
-  actions.appendChild(status);
-  actions.appendChild(noteToggle);
-  sectionEl.appendChild(actions);
-
-  const noteArea = document.createElement("div");
-  noteArea.className = "note-area";
-  const noteField = document.createElement("textarea");
-  noteField.placeholder = "Write your study notes here.";
-  noteField.value = state.notes[section.key] || "";
-  noteField.addEventListener("input", (event) => {
-    const updated = loadBookState(appState.currentBookId);
-    updated.notes[section.key] = event.target.value.trim();
-    saveBookState(appState.currentBookId, updated);
-    updateNotesList();
-  });
-  noteArea.appendChild(noteField);
-  sectionEl.appendChild(noteArea);
-
-  return sectionEl;
+  buildParagraphIndex();
+  renderSourceList();
+  renderActiveSource();
+  if (state.searchTerm) {
+    runSearch(state.searchTerm);
+  } else {
+    renderSearchSummary(0, 0);
+  }
+  renderDefinitions();
+  renderStatus();
 }
 
-function updateObserver() {
-  if (appState.observer) {
-    appState.observer.disconnect();
+function showLocalFallback(message) {
+  if (!elements.localFallback) return;
+  elements.localFallback.classList.remove('hidden');
+  if (elements.localFallbackMessage) {
+    elements.localFallbackMessage.textContent = message || '';
   }
-  appState.observer = new IntersectionObserver(
-    (entries) => {
-      const state = loadBookState(appState.currentBookId);
-      const allowProgress = !appState.query;
-      let updated = false;
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-        const sectionId = entry.target.dataset.sectionId;
-        const anchorId = entry.target.dataset.anchorId;
-        setActiveToc(anchorId);
-        if (allowProgress && !state.read[sectionId]) {
-          state.read[sectionId] = true;
-          updated = true;
-          entry.target.classList.add("read");
-          const status = entry.target.querySelector(".section-status");
-          if (status) {
-            status.textContent = "Read";
-          }
-        }
-        if (allowProgress) {
-          state.lastSectionId = sectionId;
-        }
-      });
-      if (updated) {
-        saveBookState(appState.currentBookId, state);
-        updateProgress();
-      } else if (allowProgress && state.lastSectionId) {
-        saveBookState(appState.currentBookId, state);
-      }
-    },
-    { threshold: 0.5 }
+}
+
+function hideLocalFallback() {
+  if (!elements.localFallback) return;
+  elements.localFallback.classList.add('hidden');
+}
+
+async function handleFolderSelection(event) {
+  const files = Array.from(event.target.files || []);
+  const jsonFiles = files.filter(
+    (file) =>
+      file.name.toLowerCase().endsWith('.json') &&
+      file.name.toLowerCase() !== 'index.json'
   );
 
-  document.querySelectorAll(".section[data-section-id]").forEach((section) => {
-    appState.observer.observe(section);
+  if (!jsonFiles.length) {
+    showLocalFallback('No JSON files found in that folder.');
+    return;
+  }
+
+  const results = await Promise.allSettled(
+    jsonFiles.map((file) => readJsonFile(file))
+  );
+  const sources = [];
+  results.forEach((result) => {
+    if (result.status === 'fulfilled') {
+      sources.push(result.value);
+    }
+  });
+
+  if (!sources.length) {
+    showLocalFallback('Could not read any JSON files. Check that the files are valid.');
+    return;
+  }
+
+  applySources(sources);
+}
+
+async function readJsonFile(file) {
+  const text = await file.text();
+  const json = JSON.parse(text);
+  const sections = Array.isArray(json.sections) ? json.sections : [];
+  const id = file.webkitRelativePath || file.name;
+  return {
+    id,
+    title: json.title || file.name,
+    sections: normalizeSections(sections)
+  };
+}
+
+function normalizeSections(sections) {
+  return sections
+    .map((section) => {
+      const heading = (section.heading || '').trim();
+      const raw = section.verbatimText || '';
+      const paragraphs = splitParagraphs(raw);
+      return { heading, paragraphs };
+    })
+    .filter((section) => section.paragraphs.length || section.heading);
+}
+
+function splitParagraphs(text) {
+  return text
+    .split(/\n{2,}/)
+    .map((chunk) =>
+      chunk
+        .replace(/\s*\n+\s*/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+    )
+    .filter(Boolean);
+}
+
+function buildParagraphIndex() {
+  state.paragraphIndex = [];
+  state.sources.forEach((source, sourceIndex) => {
+    source.key = `s${sourceIndex}`;
+    source.sections.forEach((section, sectionIndex) => {
+      section.paragraphs.forEach((text, paragraphIndex) => {
+        state.paragraphIndex.push({
+          sourceId: source.id,
+          sourceKey: source.key,
+          sourceTitle: source.title,
+          heading: section.heading,
+          text,
+          sectionIndex,
+          paragraphIndex,
+          domId: buildParagraphId(source.key, sectionIndex, paragraphIndex)
+        });
+      });
+    });
   });
 }
 
-function updateContinueButton(state) {
-  const targetId = state.lastSectionId || appState.firstSectionId;
-  elements.continueBtn.disabled = !targetId;
-  elements.continueBtn.textContent = state.lastSectionId ? "Continue" : "Start";
+function buildParagraphId(sourceKey, sectionIndex, paragraphIndex) {
+  return `p-${sourceKey}-${sectionIndex}-${paragraphIndex}`;
 }
 
-function updateClearSearchButton() {
-  elements.clearSearch.classList.toggle("hidden", !appState.query);
-}
-
-function updateFocusButton() {
-  const isFocus = document.body.classList.contains("focus");
-  elements.focusToggle.textContent = isFocus ? "Exit Focus" : "Focus";
-  elements.focusToggle.setAttribute("aria-pressed", String(isFocus));
-  localStorage.setItem("book-study:focus", isFocus ? "1" : "0");
-}
-
-function updateNoteToggle(button, isOpen) {
-  button.textContent = isOpen ? "Hide Notes" : "Notes";
-  button.setAttribute("aria-expanded", String(isOpen));
-}
-
-function setActiveToc(anchorId) {
-  if (!anchorId || appState.activeToc === anchorId) {
+function renderSourceList() {
+  const list = elements.sourceList;
+  list.innerHTML = '';
+  if (!state.sources.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = 'No sources found.';
+    list.appendChild(empty);
     return;
   }
-  const next = appState.tocMap.get(anchorId);
-  if (!next) {
-    return;
-  }
-  if (appState.activeToc) {
-    const prev = appState.tocMap.get(appState.activeToc);
-    if (prev) {
-      prev.classList.remove("active");
+
+  state.sources.forEach((source, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'source-item';
+    if (source.id === state.activeSourceId) {
+      button.classList.add('active');
     }
+    button.textContent = source.title;
+    button.style.setProperty('--i', index);
+    button.addEventListener('click', () => setActiveSource(source.id));
+    list.appendChild(button);
+  });
+}
+
+function setActiveSource(sourceId) {
+  if (state.activeSourceId === sourceId) return;
+  state.activeSourceId = sourceId;
+  renderSourceList();
+  renderActiveSource();
+}
+
+function renderActiveSource() {
+  const content = elements.content;
+  content.innerHTML = '';
+  const source = state.sourceById.get(state.activeSourceId);
+  if (!source) {
+    elements.activeTitle.textContent = 'Select a source';
+    elements.activeMeta.textContent = '';
+    renderToc(null);
+    return;
   }
-  next.classList.add("active");
-  appState.activeToc = anchorId;
-}
 
-function updateProgress() {
-  loadBook(appState.currentBookId)
-    .then((book) => {
-      const state = loadBookState(appState.currentBookId);
-      const total = book.sections.length || 1;
-      const readCount = Object.keys(state.read).length;
-      const percent = Math.min(100, Math.round((readCount / total) * 100));
-      elements.progressFill.style.width = `${percent}%`;
-      elements.progressLabel.textContent = `${readCount} of ${total} sections read (${percent}%)`;
-    })
-    .catch((error) => {
-      renderLoadError(error);
+  elements.activeTitle.textContent = source.title;
+  const paragraphCount = source.sections.reduce(
+    (total, section) => total + section.paragraphs.length,
+    0
+  );
+  elements.activeMeta.textContent = `${source.sections.length} sections, ${paragraphCount} paragraphs`;
+
+  source.sections.forEach((section, sectionIndex) => {
+    if (section.heading) {
+      const header = document.createElement('h3');
+      header.textContent = section.heading;
+      content.appendChild(header);
+    }
+
+    section.paragraphs.forEach((text, paragraphIndex) => {
+      const paragraph = document.createElement('p');
+      paragraph.className = 'para';
+      paragraph.id = buildParagraphId(source.key, sectionIndex, paragraphIndex);
+      appendHighlightedText(paragraph, text, state.searchTerm);
+      content.appendChild(paragraph);
     });
+  });
+
+  renderToc(source);
 }
 
-function renderLoadError(error) {
-  const message =
-    error && error.message
-      ? error.message
-      : "Unable to load book data. Start a local web server and reload.";
-  elements.sections.innerHTML = "";
-  const card = document.createElement("div");
-  card.className = "section section--empty";
-  card.innerHTML = `<p class="section-paragraph">${escapeHtml(message)}</p>`;
-  elements.sections.appendChild(card);
-  elements.tocList.innerHTML = "";
-  elements.searchCount.textContent = "";
-  elements.progressFill.style.width = "0%";
-  elements.progressLabel.textContent = "No data loaded";
-  elements.continueBtn.disabled = true;
-  elements.continueBtn.textContent = "Start";
-}
+function renderToc(source) {
+  const list = elements.tocList;
+  if (!list) return;
+  list.innerHTML = '';
 
-function updateNotesList() {
-  loadBook(appState.currentBookId)
-    .then((book) => {
-      const state = loadBookState(appState.currentBookId);
-      const entries = Object.entries(state.notes)
-        .filter(([, value]) => value && value.length > 0)
-        .slice(0, 5)
-        .map(([key, value]) => {
-          const section = book.sections.find((item) => item.key === key);
-          const title = section ? section.text : "Note";
-          return { key, title, value };
-        });
-      elements.notesList.innerHTML = "";
-      if (entries.length === 0) {
-        const empty = document.createElement("li");
-        empty.textContent = "No notes yet.";
-        elements.notesList.appendChild(empty);
-        return;
-      }
-      const fragment = document.createDocumentFragment();
-      entries.forEach((entry) => {
-        const item = document.createElement("li");
-        item.textContent = `${entry.title}: ${entry.value.slice(0, 60)}`;
-        item.tabIndex = 0;
-        item.setAttribute("role", "button");
-        item.setAttribute("aria-label", `Open notes for ${entry.title}`);
-        item.addEventListener("click", () => {
-          const target = document.getElementById(`section-${entry.key}`);
-          if (target) {
-            target.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
-        item.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            item.click();
-          }
-        });
-        fragment.appendChild(item);
+  if (!source) {
+    if (elements.tocMeta) {
+      elements.tocMeta.textContent = 'Select a source';
+    }
+    return;
+  }
+
+  const paragraphCount = source.sections.reduce(
+    (total, section) => total + section.paragraphs.length,
+    0
+  );
+  if (elements.tocMeta) {
+    const chapterLabel = source.sections.length === 1 ? 'chapter' : 'chapters';
+    const paraLabel = paragraphCount === 1 ? 'paragraph' : 'paragraphs';
+    elements.tocMeta.textContent = `${source.sections.length} ${chapterLabel}, ${paragraphCount} ${paraLabel}`;
+  }
+
+  source.sections.forEach((section, sectionIndex) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'toc-section';
+
+    const chapterButton = document.createElement('button');
+    chapterButton.type = 'button';
+    chapterButton.className = 'toc-chapter';
+    chapterButton.textContent = section.heading || `Chapter ${sectionIndex + 1}`;
+    if (section.paragraphs.length) {
+      const firstId = buildParagraphId(source.key, sectionIndex, 0);
+      chapterButton.addEventListener('click', () => {
+        scrollToParagraph(firstId);
       });
-      elements.notesList.appendChild(fragment);
-    })
-    .catch((error) => {
-      renderLoadError(error);
+    } else {
+      chapterButton.disabled = true;
+    }
+    wrapper.appendChild(chapterButton);
+
+    const paragraphs = document.createElement('div');
+    paragraphs.className = 'toc-paragraphs';
+
+    section.paragraphs.forEach((text, paragraphIndex) => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'toc-paragraph';
+
+      const number = document.createElement('span');
+      number.className = 'toc-number';
+      number.textContent = `${sectionIndex + 1}.${paragraphIndex + 1}`;
+
+      const snippet = document.createElement('span');
+      snippet.className = 'toc-snippet';
+      snippet.textContent = makeTocSnippet(text);
+
+      row.append(number, snippet);
+      row.addEventListener('click', () => {
+        const id = buildParagraphId(source.key, sectionIndex, paragraphIndex);
+        scrollToParagraph(id);
+      });
+
+      paragraphs.appendChild(row);
     });
+
+    wrapper.appendChild(paragraphs);
+    list.appendChild(wrapper);
+  });
 }
 
-function escapeHtml(text) {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+function makeTocSnippet(text) {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= 80) return clean;
+  return `${clean.slice(0, 80).trim()}...`;
 }
 
-function escapeRegExp(text) {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function highlightText(text, query) {
-  const safeText = escapeHtml(text || "");
-  if (!query) {
-    return safeText;
+function appendHighlightedText(node, text, term) {
+  node.textContent = '';
+  if (!term) {
+    node.textContent = text;
+    return;
   }
-  const escapedQuery = escapeRegExp(query);
-  const regex = new RegExp(escapedQuery, "gi");
-  return safeText.replace(regex, (match) => `<mark>${match}</mark>`);
+
+  const lower = text.toLowerCase();
+  const needle = term.toLowerCase();
+  if (!needle) {
+    node.textContent = text;
+    return;
+  }
+
+  let idx = 0;
+  let matchIndex = lower.indexOf(needle, idx);
+  if (matchIndex === -1) {
+    node.textContent = text;
+    return;
+  }
+
+  while (matchIndex !== -1) {
+    if (matchIndex > idx) {
+      node.appendChild(document.createTextNode(text.slice(idx, matchIndex)));
+    }
+    const mark = document.createElement('mark');
+    mark.className = 'hit';
+    mark.textContent = text.slice(matchIndex, matchIndex + needle.length);
+    node.appendChild(mark);
+
+    idx = matchIndex + needle.length;
+    matchIndex = lower.indexOf(needle, idx);
+  }
+
+  if (idx < text.length) {
+    node.appendChild(document.createTextNode(text.slice(idx)));
+  }
 }
 
-init();
+function onSearchSubmit(event) {
+  event.preventDefault();
+  const term = elements.searchInput.value.trim();
+  if (!term) {
+    clearSearch();
+    return;
+  }
+  runSearch(term);
+}
 
+function runSearch(term) {
+  state.searchTerm = term;
+  const result = searchParagraphs(term);
+  renderSearchSummary(result.totalHits, result.results.length);
+  renderResults(result.results, term);
+  renderActiveSource();
+}
 
+function clearSearch() {
+  state.searchTerm = '';
+  elements.searchInput.value = '';
+  elements.resultsList.innerHTML = '';
+  renderSearchSummary(0, 0);
+  renderActiveSource();
+}
 
+function searchParagraphs(term) {
+  const needle = term.toLowerCase();
+  const results = [];
+  let totalHits = 0;
+
+  state.paragraphIndex.forEach((item) => {
+    const count = countOccurrences(item.text, needle);
+    if (count > 0) {
+      totalHits += count;
+      results.push({
+        ...item,
+        count,
+        snippet: makeSnippet(item.text, term)
+      });
+    }
+  });
+
+  return { results, totalHits };
+}
+
+function countOccurrences(text, needleLower) {
+  if (!needleLower) return 0;
+  const lower = text.toLowerCase();
+  let count = 0;
+  let idx = 0;
+  while ((idx = lower.indexOf(needleLower, idx)) !== -1) {
+    count += 1;
+    idx += needleLower.length;
+  }
+  return count;
+}
+
+function makeSnippet(text, term) {
+  const lower = text.toLowerCase();
+  const needle = term.toLowerCase();
+  const idx = lower.indexOf(needle);
+  if (idx === -1) {
+    return text.slice(0, 140);
+  }
+  const context = 60;
+  const start = Math.max(0, idx - context);
+  const end = Math.min(text.length, idx + needle.length + context);
+  let snippet = text.slice(start, end).trim();
+  if (start > 0) snippet = '...' + snippet;
+  if (end < text.length) snippet = snippet + '...';
+  return snippet;
+}
+
+function renderSearchSummary(totalHits, paragraphs) {
+  if (!state.searchTerm) {
+    elements.searchSummary.textContent = 'Search across all sources.';
+    return;
+  }
+  const hitLabel = totalHits === 1 ? 'hit' : 'hits';
+  const paraLabel = paragraphs === 1 ? 'paragraph' : 'paragraphs';
+  elements.searchSummary.textContent = `${totalHits} ${hitLabel} in ${paragraphs} ${paraLabel}.`;
+}
+function renderResults(results, term) {
+  const list = elements.resultsList;
+  list.innerHTML = '';
+  if (!term) return;
+
+  if (!results.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = 'No matches found.';
+    list.appendChild(empty);
+    return;
+  }
+
+  const maxResults = 200;
+  results.slice(0, maxResults).forEach((result, index) => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'result-item';
+    item.style.setProperty('--i', index);
+
+    const title = document.createElement('div');
+    title.className = 'result-title';
+    const heading = result.heading ? ` - ${result.heading}` : '';
+    title.textContent = `${result.sourceTitle}${heading} (${result.count})`;
+
+    const snippet = document.createElement('div');
+    snippet.className = 'result-snippet';
+    appendHighlightedText(snippet, result.snippet, term);
+
+    item.appendChild(title);
+    item.appendChild(snippet);
+
+    item.addEventListener('click', () => {
+      setActiveSource(result.sourceId);
+      setTimeout(() => {
+        scrollToParagraph(result.domId);
+      }, 0);
+    });
+
+    list.appendChild(item);
+  });
+
+  if (results.length > maxResults) {
+    const note = document.createElement('div');
+    note.className = 'panel-note';
+    note.textContent = `Showing first ${maxResults} matches.`;
+    list.appendChild(note);
+  }
+}
+
+function scrollToParagraph(domId) {
+  const el = document.getElementById(domId);
+  if (!el) return;
+  el.classList.add('spotlight');
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.setTimeout(() => {
+    el.classList.remove('spotlight');
+  }, 1600);
+}
+
+function handleSelection() {
+  const selection = window.getSelection();
+  if (!selection || selection.isCollapsed) {
+    hideSelectionPanel();
+    return;
+  }
+  if (!elements.content.contains(selection.anchorNode)) {
+    return;
+  }
+  const text = selection.toString().replace(/\s+/g, ' ').trim();
+  if (text.length < 2 || text.length > 160) {
+    hideSelectionPanel();
+    return;
+  }
+
+  state.selectionText = text;
+  elements.selectionText.textContent = text;
+  const existing = findDefinition(text);
+  elements.definitionInput.value = existing ? existing.definition : '';
+  elements.definitionError.textContent = '';
+  showSelectionPanel();
+}
+
+function showSelectionPanel() {
+  elements.selectionPanel.classList.remove('hidden');
+  elements.definitionInput.focus();
+}
+
+function hideSelectionPanel() {
+  elements.selectionPanel.classList.add('hidden');
+  elements.definitionError.textContent = '';
+}
+
+function saveDefinition() {
+  const phrase = state.selectionText;
+  const definition = elements.definitionInput.value.trim();
+  if (!phrase) return;
+  if (!definition) {
+    elements.definitionError.textContent = 'Definition cannot be empty.';
+    return;
+  }
+
+  const key = normalizePhrase(phrase);
+  const existingIndex = state.definitions.findIndex((item) => item.key === key);
+
+  if (existingIndex >= 0) {
+    state.definitions[existingIndex] = {
+      ...state.definitions[existingIndex],
+      phrase,
+      definition,
+      updatedAt: Date.now()
+    };
+  } else {
+    state.definitions.push({
+      phrase,
+      definition,
+      key,
+      createdAt: Date.now()
+    });
+  }
+
+  persistDefinitions();
+  renderDefinitions();
+  hideSelectionPanel();
+  elements.searchInput.value = phrase;
+  runSearch(phrase);
+}
+
+function normalizePhrase(phrase) {
+  return phrase.trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function findDefinition(phrase) {
+  const key = normalizePhrase(phrase);
+  return state.definitions.find((item) => item.key === key) || null;
+}
+
+function removeDefinition(key) {
+  state.definitions = state.definitions.filter((item) => item.key !== key);
+  persistDefinitions();
+  renderDefinitions();
+}
+
+function loadDefinitions() {
+  try {
+    const raw = localStorage.getItem('studyGuideDefinitions');
+    if (!raw) return [];
+    const list = JSON.parse(raw);
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter((item) => item && item.phrase && item.definition)
+      .map((item) => ({
+        phrase: item.phrase,
+        definition: item.definition,
+        key: item.key || normalizePhrase(item.phrase),
+        createdAt: item.createdAt || Date.now()
+      }));
+  } catch (err) {
+    return [];
+  }
+}
+function persistDefinitions() {
+  localStorage.setItem('studyGuideDefinitions', JSON.stringify(state.definitions));
+  renderStatus();
+}
+
+function renderDefinitions() {
+  const list = elements.definitionsList;
+  list.innerHTML = '';
+  if (!state.definitions.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = 'No definitions yet.';
+    list.appendChild(empty);
+    return;
+  }
+
+  const sorted = [...state.definitions].sort((a, b) =>
+    a.phrase.localeCompare(b.phrase)
+  );
+
+  sorted.forEach((item, index) => {
+    const card = document.createElement('div');
+    card.className = 'definition-card';
+    card.style.setProperty('--i', index);
+
+    const term = document.createElement('div');
+    term.className = 'definition-term';
+    term.textContent = item.phrase;
+
+    const body = document.createElement('div');
+    body.className = 'definition-body';
+    body.textContent = item.definition;
+
+    const count = countOccurrencesAcrossSources(item.phrase);
+    const meta = document.createElement('div');
+    meta.className = 'definition-meta';
+    const label = count === 1 ? 'instance' : 'instances';
+    meta.textContent = `${count} ${label} found`;
+
+    const actions = document.createElement('div');
+    actions.className = 'definition-actions';
+
+    const findBtn = document.createElement('button');
+    findBtn.type = 'button';
+    findBtn.className = 'ghost';
+    findBtn.textContent = 'Find';
+    findBtn.addEventListener('click', () => {
+      elements.searchInput.value = item.phrase;
+      runSearch(item.phrase);
+    });
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'ghost';
+    editBtn.textContent = 'Edit';
+    editBtn.addEventListener('click', () => {
+      state.selectionText = item.phrase;
+      elements.selectionText.textContent = item.phrase;
+      elements.definitionInput.value = item.definition;
+      elements.definitionError.textContent = '';
+      showSelectionPanel();
+    });
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'danger';
+    removeBtn.textContent = 'Remove';
+    removeBtn.addEventListener('click', () => {
+      removeDefinition(item.key);
+    });
+
+    actions.append(findBtn, editBtn, removeBtn);
+    card.append(term, body, meta, actions);
+    list.appendChild(card);
+  });
+}
+
+function countOccurrencesAcrossSources(term) {
+  if (!term) return 0;
+  const needle = term.toLowerCase();
+  let total = 0;
+  state.paragraphIndex.forEach((item) => {
+    total += countOccurrences(item.text, needle);
+  });
+  return total;
+}
+
+function setStatus(message) {
+  if (elements.statusLine) {
+    elements.statusLine.textContent = message;
+  }
+}
+
+function renderStatus() {
+  const sourceCount = state.sources.length;
+  const definitionCount = state.definitions.length;
+  const sourceLabel = sourceCount === 1 ? 'source' : 'sources';
+  const definitionLabel = definitionCount === 1 ? 'definition' : 'definitions';
+  setStatus(`${sourceCount} ${sourceLabel} loaded. ${definitionCount} ${definitionLabel} saved locally.`);
+}
+
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}

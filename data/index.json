@@ -1,0 +1,18 @@
+﻿{
+  "files": [
+    "data/en_step1_verbatim.json",
+    "data/en_step2_verbatim.json",
+    "data/en_step3_verbatim.json",
+    "data/en_step4_verbatim.json",
+    "data/en_step5_verbatim.json",
+    "data/en_step6_verbatim.json",
+    "data/en_step7_verbatim.json",
+    "data/en_step8_verbatim.json",
+    "data/en_step11_verbatim.json",
+    "data/en_tradition1_verbatim.json",
+    "data/en_tradition1_verbatim(1).json",
+    "data/en_tradition3_verbatim.json",
+    "data/en_tradition4_verbatim.json"
+  ],
+  "note": "Add new JSON files here to make them visible in the app."
+}
